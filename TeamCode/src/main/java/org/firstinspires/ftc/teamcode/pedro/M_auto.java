@@ -79,7 +79,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
         frName.setPower(0);
         blName.setPower(0);
         brName.setPower(0);
-
+        // NOTE reverse right motor direction from above to strafe right
+        // NOTE: reverse left motor direction from above to strafe left
         flName.setDirection(DcMotor.Direction.FORWARD);
         frName.setDirection(DcMotor.Direction.FORWARD);
         blName.setDirection(DcMotor.Direction.FORWARD);
