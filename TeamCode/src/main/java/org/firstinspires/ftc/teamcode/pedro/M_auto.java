@@ -8,16 +8,6 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 @Autonomous(name = "M_auto", group = "Autonomous")
     public class M_auto extends LinearOpMode {
-
-    /*@Override
-    public void init() {
-
-    }
-
-    @Override
-    public void loop() {
-    }*/
-
     public enum AutoState {
         MOVE_OFF_START,
         STRAFE_TO_PARK,
@@ -29,9 +19,6 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
     private static final String FR_NAME = "FR_NAME";
     private static final String BL_NAME = "BL_NAME";
     private static final String BR_NAME = "BR_NAME";
-//}
-
-//Move forward for 1 second, then move right for 1 second.
 
     // Declare OpMode members.
     private DcMotor flName = null;
@@ -74,7 +61,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
             telemetry.addData("Path", "Leg 1: %4.1f S Elapsed", runtime.seconds());
             telemetry.update();
         }
-        // strafe for one second
+        // strafe right for one second
         flName.setPower(0);
         frName.setPower(0);
         blName.setPower(0);
