@@ -81,8 +81,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
         brName.setPower(0);
 
         flName.setDirection(DcMotor.Direction.FORWARD);
-        frName.setDirection(DcMotor.Direction.REVERSE);
-        blName.setDirection(DcMotor.Direction.REVERSE);
+        frName.setDirection(DcMotor.Direction.FORWARD);
+        blName.setDirection(DcMotor.Direction.FORWARD);
         brName.setDirection(DcMotor.Direction.FORWARD);
 
         flName.setPower(FORWARD_SPEED);
