@@ -70,8 +70,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
         // NOTE: reverse left motor direction from above to strafe left
         flName.setDirection(DcMotor.Direction.FORWARD);
         frName.setDirection(DcMotor.Direction.FORWARD);
-        blName.setDirection(DcMotor.Direction.FORWARD);
-        brName.setDirection(DcMotor.Direction.FORWARD);
+        blName.setDirection(DcMotor.Direction.REVERSE);
+        brName.setDirection(DcMotor.Direction.REVERSE);
 
         flName.setPower(FORWARD_SPEED);
         frName.setPower(FORWARD_SPEED);
@@ -80,7 +80,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
         runtime.reset();
         while (opModeIsActive() && (runtime.seconds() < 1.0)) {
-            telemetry.addData("Path", "Leg 1: %4.1f S Elapsed", runtime.seconds());
+            telemetry.addData("Path", "Leg 2: %4.1f S Elapsed", runtime.seconds());
             telemetry.update();
         }
 
