@@ -196,6 +196,7 @@ public class M_Telop extends OpMode {
         telemetry.addData("Feeder Power", "%.2f", feeder.getPower());
         telemetry.addData("Right Trigger", "%.2f (Pressed: %b)", gamepad1.right_trigger, gamepad1.right_trigger > 0.1);
         telemetry.addData("Left Trigger", "%.2f (Pressed: %b)", gamepad1.left_trigger, gamepad1.left_trigger > 0.1);
+        telemetry.addData("Shooter Velocity", shooter.getVelocity());
         telemetry.update();
     }
 }

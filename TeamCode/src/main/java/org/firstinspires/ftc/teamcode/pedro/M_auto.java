@@ -14,7 +14,6 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
         PARKED
     }
 
-
     private static final String FL_NAME = "FL_NAME";
     private static final String FR_NAME = "FR_NAME";
     private static final String BL_NAME = "BL_NAME";
