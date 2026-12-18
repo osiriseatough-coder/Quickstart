@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.pedro;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
@@ -45,47 +44,51 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
         //Wait until control hub start button is started
         waitForStart();
         // go forward or one second
+        setMotorDirectionForward();
+        setWheelPowerForward();
+        letOneSecondElapse("Drive Forward", 1.0);
+        // strafe right for one second
+        setWheelPowerZero();
+        setMotorDirectionStrafeRight();
+        setWheelPowerForward();
+        letOneSecondElapse("Strafe Right", 0.75);
+
+        setWheelPowerZero();
+    }
+
+    private void setWheelPowerForward() {
+        flName.setPower(FORWARD_SPEED);
+        frName.setPower(FORWARD_SPEED);
+        blName.setPower(FORWARD_SPEED);
+        brName.setPower(FORWARD_SPEED);
+    }
+
+    private void setWheelPowerZero() {
+        flName.setPower(0);
+        frName.setPower(0);
+        blName.setPower(0);
+        brName.setPower(0);
+    }
+
+    private void setMotorDirectionForward() {
         flName.setDirection(DcMotor.Direction.FORWARD);
         frName.setDirection(DcMotor.Direction.REVERSE);
         blName.setDirection(DcMotor.Direction.FORWARD);
         brName.setDirection(DcMotor.Direction.REVERSE);
+    }
 
-        flName.setPower(FORWARD_SPEED);
-        frName.setPower(FORWARD_SPEED);
-        blName.setPower(FORWARD_SPEED);
-        brName.setPower(FORWARD_SPEED);
-        runtime.reset();
-
-        while (opModeIsActive() && (runtime.seconds() < 1.0)) {
-            telemetry.addData("Path", "Leg 1: %4.1f S Elapsed", runtime.seconds());
-            telemetry.update();
-        }
-        // strafe right for one second
-        flName.setPower(0);
-        frName.setPower(0);
-        blName.setPower(0);
-        brName.setPower(0);
-        // NOTE reverse right motor direction from above to strafe right
-        // NOTE: reverse left motor direction from above to strafe left
+    private void setMotorDirectionStrafeRight() {
         flName.setDirection(DcMotor.Direction.FORWARD);
         frName.setDirection(DcMotor.Direction.FORWARD);
         blName.setDirection(DcMotor.Direction.REVERSE);
         brName.setDirection(DcMotor.Direction.REVERSE);
+    }
 
-        flName.setPower(FORWARD_SPEED);
-        frName.setPower(FORWARD_SPEED);
-        blName.setPower(FORWARD_SPEED);
-        brName.setPower(FORWARD_SPEED);
-
+    private void letOneSecondElapse(String command, double seconds) {
         runtime.reset();
-        while (opModeIsActive() && (runtime.seconds() < 1.0)) {
-            telemetry.addData("Path", "Leg 2: %4.1f S Elapsed", runtime.seconds());
+        while (opModeIsActive() && (runtime.seconds() < seconds)) {
+            telemetry.addData("Path", "{0}: {1} S Elapsed", command, runtime.seconds());
             telemetry.update();
         }
-
-        flName.setPower(0);
-        frName.setPower(0);
-        blName.setPower(0);
-        brName.setPower(0);
     }
 }
