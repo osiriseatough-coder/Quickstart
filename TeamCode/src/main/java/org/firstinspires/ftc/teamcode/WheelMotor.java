@@ -39,11 +39,42 @@ public class WheelMotor {
         brName.setPower(0);
     }
 
-    private void setMotorDirectionForward() {
+    public void setZeroPowerBehavior() {
+        flName.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        frName.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        blName.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        brName.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+    }
+
+    public void setMotorDirectionForward() {
         flName.setDirection(DcMotor.Direction.FORWARD);
         frName.setDirection(DcMotor.Direction.REVERSE);
         blName.setDirection(DcMotor.Direction.FORWARD);
         brName.setDirection(DcMotor.Direction.REVERSE);
+    }
+
+    public void setMotorMode(DcMotor.RunMode runMode) {
+        flName.setMode(runMode);
+        frName.setMode(runMode);
+        blName.setMode(runMode);
+        brName.setMode(runMode);
+    }
+
+    public void setTelopWheelPower(double y, double x, double rx) {
+        double flPower = y + x + rx;
+        double frPower = y - x - rx;
+        double blPower = y - x + rx;
+        double brPower = y + x - rx;
+
+        double max = Math.max(1.0,
+                Math.max(Math.abs(flPower),
+                        Math.max(Math.abs(frPower),
+                                Math.max(Math.abs(blPower), Math.abs(brPower)))));
+
+        flName.setPower(flPower / max);
+        frName.setPower(frPower / max);
+        blName.setPower(blPower / max);
+        brName.setPower(brPower / max);
     }
 
     private void setMotorDirectionStrafeRight() {

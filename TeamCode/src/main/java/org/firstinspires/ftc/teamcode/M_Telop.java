@@ -10,10 +10,10 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 @TeleOp(name = "M_Telop", group = "Drive")
 public class M_Telop extends OpMode {
 
-    private static final String FL_NAME = "FL_NAME";
+    /*private static final String FL_NAME = "FL_NAME";
     private static final String FR_NAME = "FR_NAME";
     private static final String BL_NAME = "BL_NAME";
-    private static final String BR_NAME = "BR_NAME";
+    private static final String BR_NAME = "BR_NAME";*/
     private static final String SHOOTER_NAME = "SHOOTER_NAME";
     private static final String FEEDER_NAME = "FEEDER_NAME";
     private static final String TAKE1_NAME = "TAKE1_NAME";
@@ -36,15 +36,13 @@ public class M_Telop extends OpMode {
     boolean intakeOn = false;
 
     boolean intakeReversed = false;
+    WheelMotor wheelMotor = null;
 
     @Override
     public void init() {
 
         // Drivetrain
-        fl = hardwareMap.get(DcMotorEx.class, FL_NAME);
-        fr = hardwareMap.get(DcMotorEx.class, FR_NAME);
-        bl = hardwareMap.get(DcMotorEx.class, BL_NAME);
-        br = hardwareMap.get(DcMotorEx.class, BR_NAME);
+        wheelMotor = new WheelMotor(hardwareMap);
 
         // Shooter
         shooter = hardwareMap.get(DcMotorEx.class, SHOOTER_NAME);
@@ -57,29 +55,32 @@ public class M_Telop extends OpMode {
         FEEDER_gecko = hardwareMap.get(DcMotorEx.class, FEEDER_gecko_NAME);
 
         // Zero power behavior
-        fl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        wheelMotor.setZeroPowerBehavior();
+        /*fl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         fr.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         bl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        br.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        br.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);*/
 
         shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
         // Motor modes
-        fl.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        wheelMotor.setMotorMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        /*fl.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         fr.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         bl.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        br.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        br.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);*/
 
         // Reset and enable shooter encoder
         shooter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         intake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         // Motor directions
-        fl.setDirection(DcMotor.Direction.FORWARD);
+        wheelMotor.setMotorDirectionForward();
+        /*fl.setDirection(DcMotor.Direction.FORWARD);
         bl.setDirection(DcMotor.Direction.FORWARD);
         fr.setDirection(DcMotor.Direction.REVERSE);
-        br.setDirection(DcMotor.Direction.REVERSE);
+        br.setDirection(DcMotor.Direction.REVERSE);*/
 
         shooter.setDirection(DcMotor.Direction.FORWARD);
         intake.setDirection(DcMotor.Direction.REVERSE);
@@ -99,7 +100,7 @@ public class M_Telop extends OpMode {
         double x  =  gamepad1.left_stick_x;
         double rx =  gamepad1.right_stick_x;
 
-        double flPower = y + x + rx;
+        /*double flPower = y + x + rx;
         double frPower = y - x - rx;
         double blPower = y - x + rx;
         double brPower = y + x - rx;
@@ -112,7 +113,8 @@ public class M_Telop extends OpMode {
         fl.setPower(flPower / max);
         fr.setPower(frPower / max);
         bl.setPower(blPower / max);
-        br.setPower(brPower / max);
+        br.setPower(brPower / max);*/
+        wheelMotor.setTelopWheelPower(y, x, rx);
 
         // ---------- Shooter power adjust ----------
         if (gamepad1.rightBumperWasPressed()) shooterPower += 0.05;
