@@ -5,6 +5,8 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.WheelMotor;
+
 @Autonomous(name = "M_auto", group = "Autonomous")
     public class M_auto extends LinearOpMode {
     public enum AutoState {
@@ -33,10 +35,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
     @Override
     public void runOpMode() throws InterruptedException {
 
-        flName = hardwareMap.get(DcMotor.class, FL_NAME);
-        frName = hardwareMap.get(DcMotor.class, FR_NAME);
-        blName = hardwareMap.get(DcMotor.class, BL_NAME);
-        brName = hardwareMap.get(DcMotor.class, BR_NAME);
+        WheelMotor wheelMotor = new WheelMotor(hardwareMap);
 
         telemetry.addData("Status", "Ready to run");
         telemetry.update();
@@ -44,44 +43,13 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
         //Wait until control hub start button is started
         waitForStart();
         // go forward or one second
-        setMotorDirectionForward();
-        setWheelPowerForward();
+        wheelMotor.moveForward();
         letOneSecondElapse("Drive Forward", 1.0);
         // strafe right for one second
-        setWheelPowerZero();
-        setMotorDirectionStrafeRight();
-        setWheelPowerForward();
+        wheelMotor.moveRight();
         letOneSecondElapse("Strafe Right", 0.75);
 
-        setWheelPowerZero();
-    }
-
-    private void setWheelPowerForward() {
-        flName.setPower(FORWARD_SPEED);
-        frName.setPower(FORWARD_SPEED);
-        blName.setPower(FORWARD_SPEED);
-        brName.setPower(FORWARD_SPEED);
-    }
-
-    private void setWheelPowerZero() {
-        flName.setPower(0);
-        frName.setPower(0);
-        blName.setPower(0);
-        brName.setPower(0);
-    }
-
-    private void setMotorDirectionForward() {
-        flName.setDirection(DcMotor.Direction.FORWARD);
-        frName.setDirection(DcMotor.Direction.REVERSE);
-        blName.setDirection(DcMotor.Direction.FORWARD);
-        brName.setDirection(DcMotor.Direction.REVERSE);
-    }
-
-    private void setMotorDirectionStrafeRight() {
-        flName.setDirection(DcMotor.Direction.FORWARD);
-        frName.setDirection(DcMotor.Direction.FORWARD);
-        blName.setDirection(DcMotor.Direction.REVERSE);
-        brName.setDirection(DcMotor.Direction.REVERSE);
+        wheelMotor.setWheelPowerZero();
     }
 
     private void letOneSecondElapse(String command, double seconds) {
