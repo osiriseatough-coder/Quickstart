@@ -9,14 +9,10 @@ import com.qualcomm.robotcore.hardware.CRServo;
 @TeleOp(name = "M_Telop", group = "Drive")
 public class M_Telop extends OpMode {
     private static final String FEEDER_NAME = "FEEDER_NAME";
-    private static final String TAKE1_NAME = "TAKE1_NAME";
     private static final String FEEDER_gecko_NAME = "FEEDER_gecko_NAME";
 
-    private DcMotorEx intake;
     private DcMotorEx FEEDER_gecko;
     private CRServo feeder;
-
-    private double intakePower = 0.8;
 
     boolean shooterOn = false;
 
@@ -31,11 +27,8 @@ public class M_Telop extends OpMode {
 
         // Drivetrain
         wheelMotor = new WheelMotor(hardwareMap);
-        // Shooter
+        // Shooter/intake
         shooterIntakeMotor = new ShooterFeederIntakeMotor(hardwareMap);
-
-        // Intake motors
-        intake  = hardwareMap.get(DcMotorEx.class, TAKE1_NAME);
 
         // feeder class
         feeder  = hardwareMap.get(CRServo.class, FEEDER_NAME);
@@ -43,18 +36,12 @@ public class M_Telop extends OpMode {
 
         // Zero power behavior
         wheelMotor.setZeroPowerBehavior();
-        intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
         // Motor modes
         wheelMotor.setMotorMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-        // Reset and enable shooter encoder
-        intake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-
         // Motor directions
         wheelMotor.setMotorDirectionForward();
-
-        intake.setDirection(DcMotor.Direction.REVERSE);
 
         // Servo directions — adjust if spinning wrong
         feeder.setDirection(CRServo.Direction.FORWARD);
@@ -77,30 +64,13 @@ public class M_Telop extends OpMode {
         if (gamepad1.rightBumperWasPressed()) shooterIntakeMotor.changeShooterPower(true);
         if (gamepad1.leftBumperWasPressed()) shooterIntakeMotor.changeShooterPower(false);
 
-        if (gamepad1.dpadUpWasPressed()) intakePower += .1;
-        if (gamepad1.dpadDownWasPressed()) intakePower -= .1;
-
-        intakePower = Math.max(0.0, Math.min(1.0, intakePower));
+        if (gamepad1.dpadUpWasPressed()) shooterIntakeMotor.changeIntakePower(true);
+        if (gamepad1.dpadDownWasPressed()) shooterIntakeMotor.changeIntakePower(false);
 
         // Toggle shooter, set state
         shooterIntakeMotor.toggleShooterSetPower(gamepad1.bWasPressed());
-
-        if (gamepad1.aWasPressed()) {
-            intakeOn = !intakeOn;
-        }
-
-        // Toggle intake direction with X button
-        if (gamepad1.xWasPressed()) {
-            intakeReversed = !intakeReversed;
-        }
-
-        // Apply intake power based on state and direction
-        double effectiveIntakePower = intakeReversed ? -intakePower : intakePower;
-        if (intakeOn) {
-            intake.setPower(effectiveIntakePower);
-        } else {
-            intake.setPower(0);
-        }
+        // toggle intake
+        shooterIntakeMotor.toggleIntakeSetPower(gamepad1.aWasPressed(), gamepad1.xWasPressed());
 
         // Feeder control (Triggers > 0.1)
         if (gamepad1.right_trigger > 0.1) {
@@ -126,21 +96,12 @@ public class M_Telop extends OpMode {
             FEEDER_gecko.setPower(0);
         }
 
-
-
-
-        // Toggle intake direction with X button
-        if (gamepad1.xWasPressed()) {
-            intakeReversed = !intakeReversed;
-        }
-
-
         // ---------- Telemetry ----------
         telemetry.addData("Shooter", "%s (Power: %.2f)", shooterOn ? "ON" : "OFF", shooterIntakeMotor.getShooterPower());
         telemetry.addData("Intake State", "%s [%s]",
                 intakeOn ? "ON" : "OFF",
                 intakeReversed ? "REVERSED" : "FORWARD");
-        telemetry.addData("Intake Power", "%.2f", effectiveIntakePower);
+        telemetry.addData("Intake Power", "%.2f", shooterIntakeMotor.getEffectiveIntakePower());
         telemetry.addData("Feeder Power", "%.2f", feeder.getPower());
         telemetry.addData("Right Trigger", "%.2f (Pressed: %b)", gamepad1.right_trigger, gamepad1.right_trigger > 0.1);
         telemetry.addData("Left Trigger", "%.2f (Pressed: %b)", gamepad1.left_trigger, gamepad1.left_trigger > 0.1);
